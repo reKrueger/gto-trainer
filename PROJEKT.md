@@ -7,7 +7,7 @@
 ## Aktueller Stand
 
 - **Stand:** 2026-12-23
-- **Nächster Schritt:** 1.4 (Automatisch weiter bei richtiger Antwort)
+- **Nächster Schritt:** 2.1 (Kurze Einheiten)
 - **Gearbeitet wird direkt in diesem Ordner**, auch in den fertigen App-Dateien.
 
 ## Was ist das?
@@ -62,7 +62,9 @@ Textdateien unter `spots/ranges/preflop/*.txt`, Skripte `start.sh` (`nachtlauf`,
 
 ### Was die App im Browser speichert (localStorage)
 
-`gto-trainer-preflop-stats`, `gto-trainer-preflop-show-range`,
+`gto-trainer-preflop-stats`, `gto-trainer-preflop-show-range`, `gto-trainer-auto-next`,
+`gto-trainer-preflop-hands` (letzte 5000 Hände: `spot`, `hand`, `action`, `grade`, `error`, `time`),
+`gto-trainer-preflop-review` (`count`, `items` mit `spot`, `hand`, `due`, `misses`),
 `gto-trainer-postflop-stats` (letzte 5000 Hände), `gto-trainer-postflop-review`.
 Diese Namen und Formate beibehalten oder umwandeln, sonst geht der Fortschritt verloren.
 
@@ -89,9 +91,9 @@ Reihenfolge: erst die Grundlage, dann die kleinen Verbesserungen, dann die groß
 - [-] **0.1 Alten Quellcode besorgen**
   - 2026-12-23: Auf diesem PC und in den öffentlichen GitHub-Repos nicht gefunden. Gearbeitet wird hier im Ordner.
 - [-] **0.2 Quellcode sichern**: entfällt mit 0.1.
-- [ ] **0.3 Linux-Hinweise in der App entfernen (S)**
+- [x] **0.3 Linux-Hinweise in der App entfernen (S)**
   - Texte mit `./start.sh` und `./indexer.sh` stehen noch in der App (nur sichtbar, wenn Daten fehlen).
-  - Kommentar:
+  - 2026-12-23: Ersetzt. Auch der Hinweis auf `spots/ranges/preflop/` in Study ist weg, den Ordner gibt es hier nicht.
 - [x] **0.4 Lokaler Start und Setup für Windows (S)**
   - 2026-12-23: `start.bat` und `setup.bat` angelegt. `.gitattributes` regelt die Zeilenenden.
 
@@ -109,21 +111,32 @@ Reihenfolge: erst die Grundlage, dann die kleinen Verbesserungen, dann die groß
   - 2026-12-23: Umgesetzt, die Statistik zählt „selten, aber möglich“ getrennt (nicht als richtig).
   - Achtung: Wirkt erst mit feineren Ranges (3.3). Die jetzigen kennen nur 25-%-Schritte, und ab 25 % gilt „Richtig“.
   - Test: 1.500 Hände im Browser, dazu 1.500 mit einer Testkopie mit 20-%-Häufigkeiten.
-- [ ] **1.4 Automatisch weiter bei richtiger Antwort (S)**
+- [x] **1.4 Automatisch weiter bei richtiger Antwort (S)**
   - Schalter an/aus, kurze Pause, bei Fehlern stehen bleiben.
-  - Kommentar:
-- [ ] **1.5 Preflop-Statistik je Spot (S)**
+  - 2026-12-23: Schalter „Automatisch weiter“ preflop und postflop, anfangs aus, Pause 1,5 Sekunden.
+  - Bleibt auch stehen bei „Selten, aber möglich“ und wenn postflop die ganze Range aufgeklappt ist.
+  - Test: je 40 Hände im Browser. Pause ändern: `useAutoNext` in der App-Datei.
+- [x] **1.5 Preflop-Statistik je Spot (S)**
   - Je Hand Spot, Hand, Aktion, Bewertung und Datum speichern. Alte Summen behalten.
   - Tabelle „Wo machst du die meisten Fehler?“ wie postflop, dazu zu tight / zu loose.
-  - Kommentar:
-- [ ] **1.6 Preflop-Fehler wiederholen (S)**
-  - Gleiche Logik wie postflop. Kommentar:
-- [ ] **1.7 Flop-Filter in Practice (S)**
+  - 2026-12-23: Umgesetzt, die Tabelle steht unter der Statistik (ab 5 Händen). Spots mit den meisten Fehlern oben.
+  - Zu tight = gefoldet, obwohl die Hand nie foldet. Zu loose = gespielt, obwohl sie immer foldet.
+  - Test: 1.500 Hände im Browser, alle 35 Spots stimmen mit einer eigenen Zählung überein, alte Summen bleiben.
+- [x] **1.6 Preflop-Fehler wiederholen (S)**
+  - Gleiche Logik wie postflop.
+  - 2026-12-23: Umgesetzt. Ein Fehler kommt nach 5 weiteren Händen wieder, bis er nicht mehr falsch ist.
+  - „Zurücksetzen“ leert auch diese Liste, seit 1.7 ebenso postflop.
+  - Test: 1.200 Hände im Browser, Reihenfolge und Filter stimmen mit einer eigenen Berechnung überein.
+- [x] **1.7 Flop-Filter in Practice (S)**
   - Nach höchster Karte und Struktur filtern. Die Einteilung gibt es schon in der Statistik.
-  - Kommentar:
-- [ ] **1.8 Fortschritt sichern und laden (S)**
+  - 2026-12-23: Zwei Auswahlfelder im Postflop-Training, gelten auch für Wiederholungen. Werden nicht gespeichert.
+  - Monotone Flops gibt es je Höhe nur 2 bis 3, die wiederholen sich also schnell.
+  - Test: alle 25 Kombinationen mit je 8 Händen im Browser.
+- [x] **1.8 Fortschritt sichern und laden (S)**
   - Export und Import als JSON-Datei, damit man zwischen PC und Handy umziehen kann.
-  - Kommentar:
+  - 2026-12-23: Unten im Training „Fortschritt sichern und laden“. Laden ersetzt den Stand, nach Rückfrage.
+  - Neue Speicher-Namen auch in `backupKeys` in der App-Datei eintragen, sonst fehlen sie in der Sicherung.
+  - Test: Hin und zurück identisch, 9 kaputte Dateien und voller Speicher ändern nichts. Auf dem Handy noch nicht getestet.
 
 ## 2. Mittlere Verbesserungen
 
@@ -192,3 +205,4 @@ Die Flop-Lösungen bauen darauf auf (am 2026-12-23 an vier Flops geprüft). Desh
 | 2026-12-23 | App und Daten untersucht, Liste angelegt, Start und Setup für Windows erstellt |
 | 2026-12-23 | 1.1 und 1.2 umgesetzt, direkt in der App-Datei |
 | 2026-12-23 | 1.3 umgesetzt. Fehler behoben: Strg+R, Strg+C und Strg+F zählten im Training als Antwort |
+| 2026-12-23 | 0.3 und 1.4 bis 1.8 umgesetzt. „Zurücksetzen“ leert auch postflop die Wiederholungen |
