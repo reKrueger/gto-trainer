@@ -1,0 +1,191 @@
+# GTO Trainer: Projekt und Arbeitsliste
+
+> **Für Claude und andere Agenten:** Diese Datei zuerst komplett lesen. Danach unter
+> „Aktueller Stand“ schauen und beim ersten offenen Punkt weitermachen, außer es wird etwas
+> anderes gewünscht. Antworten auf Deutsch, kurz und einfach.
+
+## Aktueller Stand
+
+- **Stand:** 2026-12-23
+- **Nächster Schritt:** 1.3 (Mischhände fairer bewerten)
+- **Gearbeitet wird direkt in diesem Ordner**, auch in den fertigen App-Dateien.
+
+## Was ist das?
+
+Web-App zum Poker-Lernen: 6-Max No-Limit Hold'em Cash, 100 BB, Rake 5 % / Cap 3 BB.
+Ziel: regelmäßig kurz nebenbei üben und dadurch am Tisch besser werden.
+Nur zwischen den Sessions nutzen. Während des Spielens gilt so etwas als verbotene Echtzeithilfe.
+
+- Online: https://rekrueger.github.io/gto-trainer/ (GitHub Pages, öffentlich)
+- Sprache der App: Deutsch, läuft auch als App auf dem Handy (PWA)
+
+| Bereich | Inhalt |
+|---|---|
+| Preflop Study | 13x13-Raster für 35 Situationen: 5x Open, 15x vs Open, 15x vs 3-Bet |
+| Preflop Practice | Zufallshände, Bewertung nach Häufigkeit |
+| Postflop Study | 10 Spots mit je 184 Flops, Strategie, EV und Equity je Kombo, Report über alle Flops |
+| Postflop Practice | Zufallshände, Bewertung nach EV-Verlust, Fehler-Wiederholung, Leak-Statistik |
+
+## Was liegt wo?
+
+**Dieser Ordner ist das Projekt.** Er enthält die fertig gebaute App, der ursprüngliche Quellcode ist
+nicht hier. Änderungen kommen deshalb direkt in `assets/index-*.js` (App-Logik ganz am Ende der Datei).
+
+**Bei jeder Änderung an `assets/`:** Datei neu benennen (neuer Hash) und den Namen in `index.html` und
+`sw.js` anpassen, dazu in `sw.js` die `revision` von `index.html`. Sonst sehen Handy und Browser
+weiter die alte Version. Würde die App je aus dem alten Quellcode neu gebaut, gingen die Änderungen
+hier verloren.
+
+| Datei | Zweck |
+|---|---|
+| `PROJEKT.md` | diese Datei |
+| `CLAUDE.md` | verweist Agenten auf diese Datei |
+| `PRIVAT.md` | persönliche Auswertung, steht in `.gitignore` (das Repo ist öffentlich) |
+| `start.bat` | App lokal starten, braucht keine Installation |
+| `setup.bat` | Werkzeuge zum Entwickeln prüfen und installieren |
+| `scripts/` | PowerShell-Skripte zu den beiden .bat-Dateien |
+| `data/postflop/index.json` | alle Spots und Flops mit Häufigkeiten |
+| `data/postflop/<spot>/<flop>.json.gz` | Lösung für einen Flop |
+| `.nojekyll` | wird von GitHub Pages gebraucht, nicht löschen |
+
+**Alter Quellcode:** nicht vorhanden. Aus dem Build bekannt: React mit Vite und vite-plugin-pwa, Ranges als
+Textdateien unter `spots/ranges/preflop/*.txt`, Skripte `start.sh` (`nachtlauf`, `export`),
+`indexer.sh` und `deploy.sh`. Welcher Solver benutzt wurde, ist unbekannt.
+
+### Datenformat eines Flops
+
+- `hands[0]` = Kombos OOP, `hands[1]` = Kombos IP, `acc` = Genauigkeit (Stichprobe: 0,38 bis 0,5)
+- `nodes[]`: `h` = bisherige Aktionen, `p` = wer dran ist (0 OOP, 1 IP), `a` = mögliche Aktionen
+- `s` = Häufigkeit in %, `ev` = EV in 1/100 BB, beide je Aktion und Kombo
+- `eq` = Equity in Promille, `w` = Gewicht mal passende Gegner-Kombos x 1000, beide je Spieler und Kombo
+- Aktionen: `x` Check, `c` Call, `f` Fold, `b` Bet, `r` Raise, `a` All-in
+
+### Was die App im Browser speichert (localStorage)
+
+`gto-trainer-preflop-stats`, `gto-trainer-preflop-show-range`,
+`gto-trainer-postflop-stats` (letzte 5000 Hände), `gto-trainer-postflop-review`.
+Diese Namen und Formate beibehalten oder umwandeln, sonst geht der Fortschritt verloren.
+
+## Regeln
+
+1. **Nur Windows.** Skripte als `.ps1` mit `.bat` zum Doppelklicken. Keine neuen `.sh`-Dateien.
+2. `.ps1`-Dateien nur mit ASCII-Zeichen (ae, oe, ue), sonst zeigt Windows PowerShell Umlaute falsch an.
+3. Einen Punkt nach dem anderen. Erst abhaken, wenn er getestet ist.
+4. Beim Abhaken: `[x]`, Datum und kurzer Kommentar darunter. Danach „Aktueller Stand“ anpassen.
+5. Commit und Push nur nach Rückfrage. Ein Push veröffentlicht die Website.
+6. Nichts Persönliches in dieses Repo, das gehört in `PRIVAT.md`.
+
+**Zeichen:** `[ ]` offen, `[~]` in Arbeit, `[x]` fertig, `[-]` gestrichen.
+**Aufwand:** S klein, M mittel, L groß.
+
+---
+
+# Arbeitsliste
+
+Reihenfolge: erst die Grundlage, dann die kleinen Verbesserungen, dann die großen Sachen.
+
+## 0. Grundlage
+
+- [-] **0.1 Alten Quellcode besorgen**
+  - 2026-12-23: Auf diesem PC und in den öffentlichen GitHub-Repos nicht gefunden. Gearbeitet wird hier im Ordner.
+- [-] **0.2 Quellcode sichern**: entfällt mit 0.1.
+- [ ] **0.3 Linux-Hinweise in der App entfernen (S)**
+  - Texte mit `./start.sh` und `./indexer.sh` stehen noch in der App (nur sichtbar, wenn Daten fehlen).
+  - Kommentar:
+- [x] **0.4 Lokaler Start und Setup für Windows (S)**
+  - 2026-12-23: `start.bat` und `setup.bat` angelegt. `.gitattributes` regelt die Zeilenenden.
+
+## 1. Kleine Fixes und Verbesserungen
+
+- [x] **1.1 Fehler: Feldhöhe im Postflop-Raster war fast immer voll (S)**
+  - 2026-12-23: Behoben. Die Gegner-Range steckte im Gewicht mit drin und wird jetzt herausgerechnet.
+  - Test: vier Flops stimmen am Start genau mit den Preflop-Ranges überein (A2s 25 %, A2o 100 %).
+- [x] **1.2 Preflop-Spots realistisch mischen (S)**
+  - 2026-12-23: Jetzt 50 % Open, 35 % vs Open, 15 % vs 3-Bet (vorher 14 / 43 / 43).
+  - Test: 60.000 Hände gezogen, alle 35 Spots kommen vor. Werte ändern: `spotMix` in der App-Datei.
+- [ ] **1.3 Mischhände fairer bewerten (S)**
+  - Preflop gilt eine Aktion unter 25 % Häufigkeit als „Falsch“. Neu: gelb „Selten, aber möglich“.
+  - Falsch nur noch, wenn die Aktion gar nicht vorkommt.
+  - Kommentar:
+- [ ] **1.4 Automatisch weiter bei richtiger Antwort (S)**
+  - Schalter an/aus, kurze Pause, bei Fehlern stehen bleiben.
+  - Kommentar:
+- [ ] **1.5 Preflop-Statistik je Spot (S)**
+  - Je Hand Spot, Hand, Aktion, Bewertung und Datum speichern. Alte Summen behalten.
+  - Tabelle „Wo machst du die meisten Fehler?“ wie postflop, dazu zu tight / zu loose.
+  - Kommentar:
+- [ ] **1.6 Preflop-Fehler wiederholen (S)**
+  - Gleiche Logik wie postflop. Kommentar:
+- [ ] **1.7 Flop-Filter in Practice (S)**
+  - Nach höchster Karte und Struktur filtern. Die Einteilung gibt es schon in der Statistik.
+  - Kommentar:
+- [ ] **1.8 Fortschritt sichern und laden (S)**
+  - Export und Import als JSON-Datei, damit man zwischen PC und Handy umziehen kann.
+  - Kommentar:
+
+## 2. Mittlere Verbesserungen
+
+- [ ] **2.1 Kurze Einheiten (M)**: 10 oder 20 Hände mit Auswertung, Tagesziel, Serie.
+  - Kommentar:
+- [ ] **2.2 Wiederholung über Tage (M)**: Fehler nach 1, 3, 7 und 14 Tagen. Braucht 1.6.
+  - Kommentar:
+- [ ] **2.3 Verlauf (M)**: Fehlerquote und EV-Verlust pro Woche. Braucht Datum je Hand (1.5, auch postflop).
+  - Kommentar:
+- [ ] **2.4 Offline-Paket (M)**: Knopf „Spot herunterladen“. Alle Daten zusammen rund 51 MB.
+  - Kommentar:
+- [ ] **2.5 Kurz erklären, warum (M)**: ein bis zwei Sätze nach der Antwort, z. B. Pot Odds oder Blocker.
+  - Nur Aussagen, die sich aus den Daten ableiten lassen. Kommentar:
+- [ ] **2.6 GGPoker-Hände importieren (M)**
+  - Datei im Browser lesen, nichts hochladen. Abweichungen von den Ranges zeigen, daraus Übungen machen.
+  - Vorlage: `C:\github\pokerHands\parser_gg.py`. Achtung: Der Parser zählt Raises beim Einsatz
+    doppelt, wenn vorher schon Geld im Pot war. Der Gewinn stimmt dann nicht.
+  - Kommentar:
+- [ ] **2.7 Automatischer Sync zwischen Geräten (M)**: nur falls 1.8 nicht reicht.
+  - Kommentar:
+
+## 3. Ranges und Berechnungen (GPU-PC)
+
+Die Preflop-Ranges sind laut ihren eigenen Dateien eine Näherung von Claude und **nicht gesolvt**.
+Die Flop-Lösungen bauen darauf auf (am 2026-12-23 an vier Flops geprüft). Deshalb erst 3.3, dann die Flops neu rechnen.
+
+- [ ] **3.1 GPU-PC einrichten (S)**
+  - `setup.bat` starten, es zeigt Karte und Speicher an. Die RTX 5070 hat laut NVIDIA 12 GB,
+    die RTX 5070 Ti 16 GB. Der Speicher begrenzt, wie groß ein Spielbaum sein darf.
+  - Kommentar:
+- [ ] **3.2 Solver auswählen und messen (M)**
+  - Zuerst **GTOpen** testen: Windows, CUDA, CLI und API, Preflop mit Rake, Apache-2.0.
+    https://github.com/MatthewPDingle/GTOpen
+  - Alternativen: OpenSolver (MIT, https://github.com/weston/OpenSolver) und TexasSolver GPU
+    (privat kostenlos, Export und Nutzungsrechte vorher prüfen).
+  - Denselben Spot wie im Bestand rechnen: BTN vs BB, As7h5d, 33 % und 75 % Bet, gleiche Ranges.
+    Häufigkeiten und EV vergleichen, Zeit und Speicher hier notieren.
+  - Fertig, wenn: Ergebnis passt, und Strategie, EV und Equity je Kombo exportierbar sind.
+  - Kommentar: Ob der bisherige Solver die GPU nutzen kann, ist unbekannt.
+- [ ] **3.3 Preflop-Ranges neu rechnen oder prüfen (L)**
+  - Auffällig: BB 3-bettet gegen BTN 10,6 %, gegen CO nur 3,9 %, MP 2,9 %, UTG 2,6 %.
+  - Auffällig: CO callt gegen 3-Bet aus den Blinds 48 % seiner Opens, BTN nur 30 %.
+  - Rake für das eigene Limit prüfen, bei GGPoker kommt noch die Jackpot-Abgabe dazu.
+  - Kommentar:
+- [ ] **3.4 Alle Flops neu rechnen (L)**
+  - 10 Spots x 184 Flops = 1.840 Lösungen. Muss nach einem Abbruch weitermachen können.
+  - Vorher Laufzeit aus 3.2 hochrechnen. Alte Daten erst nach dem Vergleich ersetzen.
+  - Kommentar:
+
+## 4. Große Erweiterungen
+
+- [ ] **4.1 Mehr Preflop-Spots (L)**: Squeeze, Limps, Cold Calls, gegen 4-Bet. Braucht 3.2.
+  - Kommentar:
+- [ ] **4.2 Mehr Flop-Spots (L)**: z. B. weitere 3-Bet-Pots. Braucht 3.2.
+  - Kommentar:
+- [ ] **4.3 Turn und River (L)**: jetzt endet jede Hand am Flop. Erst ein Spot mit wenigen Flops.
+  - Vorher die Datenmenge klären, GitHub Pages hat Größengrenzen. Kommentar:
+- [ ] **4.4 Andere Stacks (L)**: z. B. 40 und 150 BB. Kommentar:
+
+---
+
+# Protokoll
+
+| Datum | Was |
+|---|---|
+| 2026-12-23 | App und Daten untersucht, Liste angelegt, Start und Setup für Windows erstellt |
+| 2026-12-23 | 1.1 und 1.2 umgesetzt, direkt in der App-Datei |

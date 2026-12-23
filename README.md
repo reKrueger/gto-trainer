@@ -5,5 +5,12 @@ Preflop- und Flop-Strategien, Study und Practice.
 
 Online: https://rekrueger.github.io/gto-trainer/
 
-Der Quellcode und der Solver liegen nicht hier. Diese Dateien werden mit
-`./deploy.sh` aus dem Projekt erzeugt und nicht von Hand bearbeitet.
+## Unter Windows
+
+- **App starten:** Doppelklick auf `start.bat`. Dafür muss nichts installiert werden.
+- **Entwickeln:** Doppelklick auf `setup.bat`. Prüft Git, Node.js und Grafikkarte.
+
+Beschreibung und Arbeitsliste: [PROJEKT.md](PROJEKT.md)
+
+Der ursprüngliche Quellcode und der Solver liegen nicht hier. Änderungen werden direkt in den
+App-Dateien gemacht, wie das geht, steht in `PROJEKT.md`.
