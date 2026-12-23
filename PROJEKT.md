@@ -7,7 +7,7 @@
 ## Aktueller Stand
 
 - **Stand:** 2026-12-23
-- **Nächster Schritt:** 2.1 (Kurze Einheiten)
+- **Nächster Schritt:** 2.2 (Wiederholung über Tage)
 - **Gearbeitet wird direkt in diesem Ordner**, auch in den fertigen App-Dateien.
 
 ## Was ist das?
@@ -65,6 +65,7 @@ Textdateien unter `spots/ranges/preflop/*.txt`, Skripte `start.sh` (`nachtlauf`,
 `gto-trainer-preflop-stats`, `gto-trainer-preflop-show-range`, `gto-trainer-auto-next`,
 `gto-trainer-preflop-hands` (letzte 5000 Hände: `spot`, `hand`, `action`, `grade`, `error`, `time`),
 `gto-trainer-preflop-review` (`count`, `items` mit `spot`, `hand`, `due`, `misses`),
+`gto-trainer-daily` (`goal`, `size`, `days` mit `n` und `done` je Tag),
 `gto-trainer-postflop-stats` (letzte 5000 Hände), `gto-trainer-postflop-review`.
 Diese Namen und Formate beibehalten oder umwandeln, sonst geht der Fortschritt verloren.
 
@@ -140,8 +141,10 @@ Reihenfolge: erst die Grundlage, dann die kleinen Verbesserungen, dann die groß
 
 ## 2. Mittlere Verbesserungen
 
-- [ ] **2.1 Kurze Einheiten (M)**: 10 oder 20 Hände mit Auswertung, Tagesziel, Serie.
-  - Kommentar:
+- [x] **2.1 Kurze Einheiten (M)**: 10 oder 20 Hände mit Auswertung, Tagesziel, Serie.
+  - 2026-12-23: Auswahl „Einheit“ preflop und postflop, anfangs „Ohne Ende“. Tagesziel 10 bis 100, anfangs 20.
+  - Eine angefangene Einheit wird nicht gespeichert. Ein erreichter Tag bleibt erreicht, auch wenn das Ziel steigt.
+  - Test: Einheiten, Automatik, Filterwechsel und Serie im Browser, preflop und postflop.
 - [ ] **2.2 Wiederholung über Tage (M)**: Fehler nach 1, 3, 7 und 14 Tagen. Braucht 1.6.
   - Kommentar:
 - [ ] **2.3 Verlauf (M)**: Fehlerquote und EV-Verlust pro Woche. Braucht Datum je Hand (1.5, auch postflop).
@@ -205,4 +208,4 @@ Die Flop-Lösungen bauen darauf auf (am 2026-12-23 an vier Flops geprüft). Desh
 | 2026-12-23 | App und Daten untersucht, Liste angelegt, Start und Setup für Windows erstellt |
 | 2026-12-23 | 1.1 und 1.2 umgesetzt, direkt in der App-Datei |
 | 2026-12-23 | 1.3 umgesetzt. Fehler behoben: Strg+R, Strg+C und Strg+F zählten im Training als Antwort |
-| 2026-12-23 | 0.3 und 1.4 bis 1.8 umgesetzt. „Zurücksetzen“ leert auch postflop die Wiederholungen |
+| 2026-12-23 | 0.3, 1.4 bis 1.8 und 2.1 umgesetzt. „Zurücksetzen“ leert auch postflop die Wiederholungen |
