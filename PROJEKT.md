@@ -7,7 +7,7 @@
 ## Aktueller Stand
 
 - **Stand:** 2026-12-23
-- **Nächster Schritt:** 1.3 (Mischhände fairer bewerten)
+- **Nächster Schritt:** 1.4 (Automatisch weiter bei richtiger Antwort)
 - **Gearbeitet wird direkt in diesem Ordner**, auch in den fertigen App-Dateien.
 
 ## Was ist das?
@@ -103,10 +103,12 @@ Reihenfolge: erst die Grundlage, dann die kleinen Verbesserungen, dann die groß
 - [x] **1.2 Preflop-Spots realistisch mischen (S)**
   - 2026-12-23: Jetzt 50 % Open, 35 % vs Open, 15 % vs 3-Bet (vorher 14 / 43 / 43).
   - Test: 60.000 Hände gezogen, alle 35 Spots kommen vor. Werte ändern: `spotMix` in der App-Datei.
-- [ ] **1.3 Mischhände fairer bewerten (S)**
+- [x] **1.3 Mischhände fairer bewerten (S)**
   - Preflop gilt eine Aktion unter 25 % Häufigkeit als „Falsch“. Neu: gelb „Selten, aber möglich“.
   - Falsch nur noch, wenn die Aktion gar nicht vorkommt.
-  - Kommentar:
+  - 2026-12-23: Umgesetzt, die Statistik zählt „selten, aber möglich“ getrennt (nicht als richtig).
+  - Achtung: Wirkt erst mit feineren Ranges (3.3). Die jetzigen kennen nur 25-%-Schritte, und ab 25 % gilt „Richtig“.
+  - Test: 1.500 Hände im Browser, dazu 1.500 mit einer Testkopie mit 20-%-Häufigkeiten.
 - [ ] **1.4 Automatisch weiter bei richtiger Antwort (S)**
   - Schalter an/aus, kurze Pause, bei Fehlern stehen bleiben.
   - Kommentar:
@@ -189,3 +191,4 @@ Die Flop-Lösungen bauen darauf auf (am 2026-12-23 an vier Flops geprüft). Desh
 |---|---|
 | 2026-12-23 | App und Daten untersucht, Liste angelegt, Start und Setup für Windows erstellt |
 | 2026-12-23 | 1.1 und 1.2 umgesetzt, direkt in der App-Datei |
+| 2026-12-23 | 1.3 umgesetzt. Fehler behoben: Strg+R, Strg+C und Strg+F zählten im Training als Antwort |
