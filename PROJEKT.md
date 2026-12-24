@@ -7,7 +7,7 @@
 ## Aktueller Stand
 
 - **Stand:** 2026-12-23
-- **Nächster Schritt:** 2.2 (Wiederholung über Tage)
+- **Nächster Schritt:** 2.3 (Verlauf)
 - **Gearbeitet wird direkt in diesem Ordner**, auch in den fertigen App-Dateien.
 
 ## Was ist das?
@@ -65,6 +65,7 @@ Textdateien unter `spots/ranges/preflop/*.txt`, Skripte `start.sh` (`nachtlauf`,
 `gto-trainer-preflop-stats`, `gto-trainer-preflop-show-range`, `gto-trainer-auto-next`,
 `gto-trainer-preflop-hands` (letzte 5000 Hände: `spot`, `hand`, `action`, `grade`, `error`, `time`),
 `gto-trainer-preflop-review` (`count`, `items` mit `spot`, `hand`, `due`, `misses`),
+in beiden Review-Listen dazu `stage` (0 = nach 5 Händen, 1 bis 4 = Tagesstufe) und `day` (fällig ab),
 `gto-trainer-daily` (`goal`, `size`, `days` mit `n` und `done` je Tag),
 `gto-trainer-postflop-stats` (letzte 5000 Hände), `gto-trainer-postflop-review`.
 Diese Namen und Formate beibehalten oder umwandeln, sonst geht der Fortschritt verloren.
@@ -145,8 +146,10 @@ Reihenfolge: erst die Grundlage, dann die kleinen Verbesserungen, dann die groß
   - 2026-12-23: Auswahl „Einheit“ preflop und postflop, anfangs „Ohne Ende“. Tagesziel 10 bis 100, anfangs 20.
   - Eine angefangene Einheit wird nicht gespeichert. Ein erreichter Tag bleibt erreicht, auch wenn das Ziel steigt.
   - Test: Einheiten, Automatik, Filterwechsel und Serie im Browser, preflop und postflop.
-- [ ] **2.2 Wiederholung über Tage (M)**: Fehler nach 1, 3, 7 und 14 Tagen. Braucht 1.6.
-  - Kommentar:
+- [x] **2.2 Wiederholung über Tage (M)**: Fehler nach 1, 3, 7 und 14 Tagen. Braucht 1.6.
+  - 2026-12-23: Umgesetzt, preflop und postflop. Erst nach 5 Händen, dann nach 1, 3, 7 und 14 Tagen, danach fertig.
+  - Ein neuer Fehler beginnt wieder von vorn. Tages-Wiederholungen kommen höchstens jede zweite Hand.
+  - Test: 45 Tage preflop und 30 Tage postflop mit verstellter Uhr simuliert.
 - [ ] **2.3 Verlauf (M)**: Fehlerquote und EV-Verlust pro Woche. Braucht Datum je Hand (1.5, auch postflop).
   - Kommentar:
 - [ ] **2.4 Offline-Paket (M)**: Knopf „Spot herunterladen“. Alle Daten zusammen rund 51 MB.
@@ -208,4 +211,4 @@ Die Flop-Lösungen bauen darauf auf (am 2026-12-23 an vier Flops geprüft). Desh
 | 2026-12-23 | App und Daten untersucht, Liste angelegt, Start und Setup für Windows erstellt |
 | 2026-12-23 | 1.1 und 1.2 umgesetzt, direkt in der App-Datei |
 | 2026-12-23 | 1.3 umgesetzt. Fehler behoben: Strg+R, Strg+C und Strg+F zählten im Training als Antwort |
-| 2026-12-23 | 0.3, 1.4 bis 1.8 und 2.1 umgesetzt. „Zurücksetzen“ leert auch postflop die Wiederholungen |
+| 2026-12-23 | 0.3, 1.4 bis 1.8, 2.1 und 2.2 umgesetzt. „Zurücksetzen“ leert auch postflop die Wiederholungen |
