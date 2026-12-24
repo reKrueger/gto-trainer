@@ -7,7 +7,7 @@
 ## Aktueller Stand
 
 - **Stand:** 2026-12-24
-- **Nächster Schritt:** 3.1 (GPU-PC einrichten). 2.7 wartet auf eine Entscheidung
+- **Nächster Schritt:** 3.1 (GPU-PC einrichten), erst nach ausdrücklichem Go. 2.7 wartet auf eine Entscheidung
 - **Gearbeitet wird direkt in diesem Ordner**, auch in den fertigen App-Dateien.
 
 ## Was ist das?
@@ -223,3 +223,4 @@ Die Flop-Lösungen bauen darauf auf (am 2026-12-23 an vier Flops geprüft). Desh
 | 2026-12-23 | 1.3 umgesetzt. Fehler behoben: Strg+R, Strg+C und Strg+F zählten im Training als Antwort |
 | 2026-12-23 | 0.3, 1.4 bis 1.8, 2.1 und 2.2 umgesetzt. „Zurücksetzen“ leert auch postflop die Wiederholungen |
 | 2026-12-24 | 2.3 bis 2.6 umgesetzt, 2.7 zurückgestellt |
+| 2026-12-24 | Tisch neu: Position, Aktion und Einsatz als ein Kästchen, mittig am Platz. Derselbe Tisch (`PokerTable`) jetzt auch postflop |
