@@ -6,8 +6,8 @@
 
 ## Aktueller Stand
 
-- **Stand:** 2026-12-23
-- **Nächster Schritt:** 2.3 (Verlauf)
+- **Stand:** 2026-12-24
+- **Nächster Schritt:** 2.4 (Offline-Paket)
 - **Gearbeitet wird direkt in diesem Ordner**, auch in den fertigen App-Dateien.
 
 ## Was ist das?
@@ -67,6 +67,7 @@ Textdateien unter `spots/ranges/preflop/*.txt`, Skripte `start.sh` (`nachtlauf`,
 `gto-trainer-preflop-review` (`count`, `items` mit `spot`, `hand`, `due`, `misses`),
 in beiden Review-Listen dazu `stage` (0 = nach 5 Händen, 1 bis 4 = Tagesstufe) und `day` (fällig ab),
 `gto-trainer-daily` (`goal`, `size`, `days` mit `n` und `done` je Tag),
+`gto-trainer-weekly` (`pre` und `post`, je Montag `n`, `wrong`, `loss` als Summe),
 `gto-trainer-postflop-stats` (letzte 5000 Hände), `gto-trainer-postflop-review`.
 Diese Namen und Formate beibehalten oder umwandeln, sonst geht der Fortschritt verloren.
 
@@ -150,8 +151,10 @@ Reihenfolge: erst die Grundlage, dann die kleinen Verbesserungen, dann die groß
   - 2026-12-23: Umgesetzt, preflop und postflop. Erst nach 5 Händen, dann nach 1, 3, 7 und 14 Tagen, danach fertig.
   - Ein neuer Fehler beginnt wieder von vorn. Tages-Wiederholungen kommen höchstens jede zweite Hand.
   - Test: 45 Tage preflop und 30 Tage postflop mit verstellter Uhr simuliert.
-- [ ] **2.3 Verlauf (M)**: Fehlerquote und EV-Verlust pro Woche. Braucht Datum je Hand (1.5, auch postflop).
-  - Kommentar:
+- [x] **2.3 Verlauf (M)**: Fehlerquote und EV-Verlust pro Woche. Braucht Datum je Hand (1.5, auch postflop).
+  - 2026-12-24: Umgesetzt, preflop und postflop, die letzten 12 Wochen. Eigene Wochensummen, unabhängig von der 5000er-Grenze.
+  - Wiederholungen zählen nicht mit, sonst sähe der Verlauf zu schlecht aus. Ältere Hände sind nicht enthalten.
+  - Test: 100 Tage preflop und 24 Tage postflop mit verstellter Uhr simuliert.
 - [ ] **2.4 Offline-Paket (M)**: Knopf „Spot herunterladen“. Alle Daten zusammen rund 51 MB.
   - Kommentar:
 - [ ] **2.5 Kurz erklären, warum (M)**: ein bis zwei Sätze nach der Antwort, z. B. Pot Odds oder Blocker.
@@ -212,3 +215,4 @@ Die Flop-Lösungen bauen darauf auf (am 2026-12-23 an vier Flops geprüft). Desh
 | 2026-12-23 | 1.1 und 1.2 umgesetzt, direkt in der App-Datei |
 | 2026-12-23 | 1.3 umgesetzt. Fehler behoben: Strg+R, Strg+C und Strg+F zählten im Training als Antwort |
 | 2026-12-23 | 0.3, 1.4 bis 1.8, 2.1 und 2.2 umgesetzt. „Zurücksetzen“ leert auch postflop die Wiederholungen |
+| 2026-12-24 | 2.3 umgesetzt |
