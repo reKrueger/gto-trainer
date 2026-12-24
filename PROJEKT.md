@@ -7,7 +7,7 @@
 ## Aktueller Stand
 
 - **Stand:** 2026-12-24
-- **Nächster Schritt:** 2.4 (Offline-Paket)
+- **Nächster Schritt:** 3.1 (GPU-PC einrichten). 2.7 wartet auf eine Entscheidung
 - **Gearbeitet wird direkt in diesem Ordner**, auch in den fertigen App-Dateien.
 
 ## Was ist das?
@@ -155,17 +155,24 @@ Reihenfolge: erst die Grundlage, dann die kleinen Verbesserungen, dann die groß
   - 2026-12-24: Umgesetzt, preflop und postflop, die letzten 12 Wochen. Eigene Wochensummen, unabhängig von der 5000er-Grenze.
   - Wiederholungen zählen nicht mit, sonst sähe der Verlauf zu schlecht aus. Ältere Hände sind nicht enthalten.
   - Test: 100 Tage preflop und 24 Tage postflop mit verstellter Uhr simuliert.
-- [ ] **2.4 Offline-Paket (M)**: Knopf „Spot herunterladen“. Alle Daten zusammen rund 51 MB.
-  - Kommentar:
-- [ ] **2.5 Kurz erklären, warum (M)**: ein bis zwei Sätze nach der Antwort, z. B. Pot Odds oder Blocker.
-  - Nur Aussagen, die sich aus den Daten ableiten lassen. Kommentar:
-- [ ] **2.6 GGPoker-Hände importieren (M)**
+- [x] **2.4 Offline-Paket (M)**: Knopf „Spot herunterladen“. Alle Daten zusammen rund 51 MB.
+  - 2026-12-24: Umgesetzt im Postflop-Training, je Spot rund 5 MB oder alle. Ohne Internet kommen nur gespeicherte Flops dran.
+  - Achtung bei 3.4: Gespeicherte Flops bleiben auf den Geräten alt, bis sie online einmal benutzt werden.
+  - Test: Spot geladen, Server abgeschaltet, neu geladen und geübt.
+- [x] **2.5 Kurz erklären, warum (M)**: ein bis zwei Sätze nach der Antwort, z. B. Pot Odds oder Blocker.
+  - Nur Aussagen, die sich aus den Daten ableiten lassen.
+  - 2026-12-24: Umgesetzt als „Warum?“. Postflop mit Pot Odds, Equity, EV und Folds des Gegners.
+  - Preflop mit Range-Ausschnitt, Pot Odds und zufällig simulierter Equity gegen die Range (4.000 Boards, etwa 1 % genau).
+  - Test: 67.730 Postflop-Texte ohne Lücken, Equities gegen bekannte Werte geprüft.
+- [x] **2.6 GGPoker-Hände importieren (M)**
   - Datei im Browser lesen, nichts hochladen. Abweichungen von den Ranges zeigen, daraus Übungen machen.
   - Vorlage: `C:\github\pokerHands\parser_gg.py`. Achtung: Der Parser zählt Raises beim Einsatz
     doppelt, wenn vorher schon Geld im Pot war. Der Gewinn stimmt dann nicht.
-  - Kommentar:
+  - 2026-12-24: Umgesetzt im Preflop-Training, eigener Parser in der App. Nur Preflop, nur .txt, 3 bis 6 Spieler.
+  - Nicht geprüft werden Limps, Caller dazwischen, Opens über 5 BB und 3-Bets über 16 BB. Ausgewertet wird nur bei Auswahl, nichts wird gespeichert.
+  - Test: jede Zeile stimmt mit einer getrennt geschriebenen Python-Zählung überein.
 - [ ] **2.7 Automatischer Sync zwischen Geräten (M)**: nur falls 1.8 nicht reicht.
-  - Kommentar:
+  - 2026-12-24: Zurückgestellt. 1.8 ist auf dem Handy noch nicht ausprobiert, und ein Sync braucht einen Dienst mit Anmeldung.
 
 ## 3. Ranges und Berechnungen (GPU-PC)
 
@@ -215,4 +222,4 @@ Die Flop-Lösungen bauen darauf auf (am 2026-12-23 an vier Flops geprüft). Desh
 | 2026-12-23 | 1.1 und 1.2 umgesetzt, direkt in der App-Datei |
 | 2026-12-23 | 1.3 umgesetzt. Fehler behoben: Strg+R, Strg+C und Strg+F zählten im Training als Antwort |
 | 2026-12-23 | 0.3, 1.4 bis 1.8, 2.1 und 2.2 umgesetzt. „Zurücksetzen“ leert auch postflop die Wiederholungen |
-| 2026-12-24 | 2.3 umgesetzt |
+| 2026-12-24 | 2.3 bis 2.6 umgesetzt, 2.7 zurückgestellt |
